@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mt-4">Welcome to MyBank Dashboard</h1>
+
+<!-- Summary Cards -->
+<div class="row mb-4 mt-4">
+  <div class="col-md-4">
+    <div class="card text-center shadow-sm">
+      <div class="card-body">
+        <h5>Total Accounts</h5>
+        <p class="fs-4 text-primary">{{ accounts|length }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card text-center shadow-sm">
+      <div class="card-body">
+        <h5>Total Balance</h5>
+        <p class="fs-4 text-success">${{ total_balance }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card text-center shadow-sm">
+      <div class="card-body">
+        <h5>Average Balance</h5>
+        <p class="fs-4 text-warning">
+          {% if accounts|length > 0 %}
+            ${{ (total_balance / accounts|length)|round(2) }}
+          {% else %}
+            $0
+          {% endif %}
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Top Accounts -->
+<h3 class="mt-4">Top Accounts by Balance</h3>
+<table class="table table-striped shadow-sm mt-3">
+  <thead class="table-dark">
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Balance</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for acc in top_accounts %}
+    <tr>
+      <td>
+        <a href="/account/{{ acc[0] }}" class="text-decoration-none fw-bold">
+          {{ acc[0] }}
+        </a>
+      </td>
+      <td>{{ acc[1] }}</td>
+      <td>${{ acc[2] }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<!-- All Accounts -->
+<h3 class="mt-4">All Accounts</h3>
+<table class="table table-striped shadow-sm mt-3">
+  <thead class="table-light">
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Balance</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for acc in accounts %}
+    <tr>
+      <td>
+        <a href="/account/{{ acc[0] }}" class="text-decoration-none fw-bold">
+          {{ acc[0] }}
+        </a>
+      </td>
+      <td>{{ acc[1] }}</td>
+      <td>${{ acc[2] }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

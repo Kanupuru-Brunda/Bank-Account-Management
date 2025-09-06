@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mt-4">Recent Transactions</h2>
+<ul class="list-group mt-3">
+  {% for tx in transactions %}
+  <li class="list-group-item">
+    <strong>Account {{ tx[1] }}</strong> - {{ tx[2] }} -
+    <span class="text-success">${{ tx[3] }}</span>
+    <em class="text-muted">({{ tx[4] }})</em>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}
+
+

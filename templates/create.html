@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mt-4">Create Account</h2>
+<form method="post" action="/create" class="row g-2 mt-3">
+  <div class="col-md-5">
+    <input type="text" name="name" class="form-control" placeholder="Account Name" required>
+  </div>
+  <div class="col-md-5">
+    <input type="number" step="0.01" name="balance" class="form-control" placeholder="Initial Balance">
+  </div>
+  <div class="col-md-2">
+    <button class="btn btn-success w-100">Create</button>
+  </div>
+</form>
+{% endblock %}
+
+
